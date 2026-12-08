@@ -9,10 +9,10 @@
   - 🧰 [SQLModel](https://sqlmodel.tiangolo.com) for the Python SQL database interactions (ORM).
   - 🔍 [Pydantic](https://docs.pydantic.dev), used by FastAPI, for the data validation and settings management.
   - 💾 [PostgreSQL](https://www.postgresql.org) as the SQL database.
-- 🚀 [React](https://react.dev) for the frontend.
+- 🚀 [Vue 3](https://vuejs.org) for the frontend.
   - 🧩 Built into the backend application and served by FastAPI on the same domain as the API.
-  - 💃 Using TypeScript, hooks, [Vite](https://vitejs.dev), and other parts of a modern frontend stack.
-  - 🎨 [Tailwind CSS](https://tailwindcss.com) and [shadcn/ui](https://ui.shadcn.com) for the frontend components.
+  - 💃 Using TypeScript, the Composition API, [Vite](https://vite.dev), [Vue Router](https://router.vuejs.org), [Pinia](https://pinia.vuejs.org), and [TanStack Query](https://tanstack.com/query/latest/docs/framework/vue/overview).
+  - 🎨 [Vuetify](https://vuetifyjs.com) for the frontend components.
   - 🤖 An automatically generated frontend client.
   - 🧪 [Playwright](https://playwright.dev) for end-to-end testing.
   - 🦇 Dark mode support.

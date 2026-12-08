@@ -1,6 +1,6 @@
 # FastAPI Project - Frontend
 
-The frontend is built with [Vite](https://vitejs.dev/), [React](https://react.dev/), [TypeScript](https://www.typescriptlang.org/), [TanStack Query](https://tanstack.com/query), [TanStack Router](https://tanstack.com/router), [Tailwind CSS](https://tailwindcss.com/), and [shadcn/ui](https://ui.shadcn.com/).
+The frontend is built with [Vite](https://vite.dev/), [Vue 3](https://vuejs.org/) (`<script setup>` + TypeScript), [Vuetify](https://vuetifyjs.com/), [Vue Router](https://router.vuejs.org/), [Pinia](https://pinia.vuejs.org/), [TanStack Query](https://tanstack.com/query/latest/docs/framework/vue/overview) and [vee-validate](https://vee-validate.logaretm.com/) with [zod](https://zod.dev/).
 
 ## Requirements
 
@@ -83,13 +83,26 @@ Then, when you run the frontend, it will use that URL as the base URL for the AP
 
 The frontend code is structured as follows:
 
-- `frontend/src` - The main frontend code.
+- `frontend/src/client` - The generated OpenAPI client (never edit by hand).
+- `frontend/src/api` - API client setup (token, 401/403 handling), Vue Query client and query definitions.
+- `frontend/src/stores` - Pinia stores for client state (auth token, theme).
+- `frontend/src/router` - Routes and navigation guards (`requiresAuth`, `guestOnly`, `requiresSuperuser`).
+- `frontend/src/composables` - Reusable logic (`useAuth`, `useToast`).
+- `frontend/src/layouts` - Page layouts (auth pages, dashboard).
+- `frontend/src/views` - One component per route.
+- `frontend/src/components` - Feature components (`admin`, `items`, `settings`) and shared ones (`common`, including the vee-validate form fields and dialogs).
 - `frontend/public` - Static assets.
-- `frontend/src/client` - The generated OpenAPI client.
-- `frontend/src/components` - The components of the frontend, including the shadcn/ui components in `frontend/src/components/ui`.
-- `frontend/src/hooks` - Custom hooks.
-- `frontend/src/lib` - Shared frontend utilities.
-- `frontend/src/routes` - The frontend routes and pages.
+
+Server state lives in TanStack Query, client state in Pinia. Vuetify components are auto-imported (tree-shaken) by `vite-plugin-vuetify`.
+
+## Linting, Types and Unit Tests
+
+```bash
+bun run lint        # ESLint (eslint-plugin-vue + typescript-eslint), with --fix
+bun run format      # Prettier
+bun run type-check  # vue-tsc
+bun run test:unit   # Vitest + Vue Test Utils
+```
 
 ## End-to-End Testing with Playwright
 

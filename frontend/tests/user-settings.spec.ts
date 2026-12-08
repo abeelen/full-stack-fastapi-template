@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test"
+import { expect, type Page, test } from "@playwright/test"
 import { firstSuperuser, firstSuperuserPassword } from "./config.ts"
 import { createUser } from "./utils/privateApi.ts"
 import { randomEmail, randomPassword } from "./utils/random"
@@ -207,50 +207,37 @@ test("Appearance button is visible in sidebar", async ({ page }) => {
   await expect(page.getByTestId("theme-button")).toBeVisible()
 })
 
+// Vuetify puts its theme class (`v-theme--light` / `v-theme--dark`) on the root `.v-application` element
+const app = (page: Page) => page.locator(".v-application")
+
+const selectTheme = async (page: Page, mode: "light-mode" | "dark-mode") => {
+  await page.getByTestId("theme-button").click()
+  await page.getByTestId(mode).click()
+}
+
 test("User can switch between theme modes", async ({ page }) => {
   await page.goto("/settings")
 
-  await page.getByTestId("theme-button").click()
-  await page.getByTestId("dark-mode").click()
-  await expect(page.locator("html")).toHaveClass(/dark/)
+  await selectTheme(page, "dark-mode")
+  await expect(app(page)).toHaveClass(/v-theme--dark/)
 
   await expect(page.getByTestId("dark-mode")).not.toBeVisible()
 
-  await page.getByTestId("theme-button").click()
-  await page.getByTestId("light-mode").click()
-  await expect(page.locator("html")).toHaveClass(/light/)
+  await selectTheme(page, "light-mode")
+  await expect(app(page)).toHaveClass(/v-theme--light/)
 })
 
 test("Selected mode is preserved across sessions", async ({ page }) => {
   await page.goto("/settings")
 
-  await page.getByTestId("theme-button").click()
-  if (
-    await page.evaluate(() =>
-      document.documentElement.classList.contains("dark"),
-    )
-  ) {
-    await page.getByTestId("light-mode").click()
-    await page.getByTestId("theme-button").click()
-  }
+  await selectTheme(page, "light-mode")
+  await expect(app(page)).toHaveClass(/v-theme--light/)
 
-  const isLightMode = await page.evaluate(() =>
-    document.documentElement.classList.contains("light"),
-  )
-  expect(isLightMode).toBe(true)
-
-  await page.getByTestId("theme-button").click()
-  await page.getByTestId("dark-mode").click()
-  let isDarkMode = await page.evaluate(() =>
-    document.documentElement.classList.contains("dark"),
-  )
-  expect(isDarkMode).toBe(true)
+  await selectTheme(page, "dark-mode")
+  await expect(app(page)).toHaveClass(/v-theme--dark/)
 
   await logOutUser(page)
   await logInUser(page, firstSuperuser, firstSuperuserPassword)
 
-  isDarkMode = await page.evaluate(() =>
-    document.documentElement.classList.contains("dark"),
-  )
-  expect(isDarkMode).toBe(true)
+  await expect(app(page)).toHaveClass(/v-theme--dark/)
 })

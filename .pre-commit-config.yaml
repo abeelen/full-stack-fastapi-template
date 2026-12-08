@@ -24,8 +24,8 @@ repos:
         args: [--force-exclude]
   - repo: local
     hooks:
-      - id: local-biome-check
-        name: biome check
+      - id: local-eslint-check
+        name: eslint check
         entry: npm run lint
         pass_filenames: false
         language: system

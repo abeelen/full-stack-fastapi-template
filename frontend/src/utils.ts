@@ -1,25 +1,20 @@
 import { AxiosError } from "axios"
 
-function extractErrorMessage(err: Error): string {
+export function extractErrorMessage(err: unknown): string {
   if (err instanceof AxiosError) {
-    const errDetail = (err.response?.data as any)?.detail
-    if (Array.isArray(errDetail) && errDetail.length > 0) {
-      return errDetail[0].msg
+    const detail = (err.response?.data as { detail?: unknown } | undefined)?.detail
+    if (Array.isArray(detail) && detail.length > 0) {
+      return String(detail[0].msg)
     }
-    if (typeof errDetail === "string") {
-      return errDetail
+    if (typeof detail === "string") {
+      return detail
     }
     return err.message
   }
   return "Something went wrong."
 }
 
-export const handleError = function (this: (msg: string) => void, err: Error) {
-  const errorMessage = extractErrorMessage(err)
-  this(errorMessage)
-}
-
-export const getInitials = (name: string): string => {
+export function getInitials(name: string): string {
   return name
     .split(" ")
     .slice(0, 2)
